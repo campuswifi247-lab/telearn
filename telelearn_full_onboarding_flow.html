@@ -1,0 +1,252 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#0D3D2B;--brand2:#1A5C40;--accent:#00C97A;--accent-dim:#00C97A18;
+  --tg:#229ED9;--tg-dim:#229ED918;
+  --sur:var(--color-background-primary);--sur2:var(--color-background-secondary);
+  --bdr:var(--color-border-tertiary);--bdr2:var(--color-border-secondary);
+  --tx:var(--color-text-primary);--mu:var(--color-text-secondary);--hi:var(--color-text-tertiary);
+  --rmd:var(--border-radius-md);--rlg:var(--border-radius-lg);--rxl:var(--border-radius-xl)
+}
+body{font-family:var(--font-sans);background:var(--color-background-tertiary)}
+.phone{max-width:390px;margin:0 auto;background:var(--color-background-tertiary)}
+.screen{display:none;flex-direction:column;min-height:700px;background:var(--color-background-tertiary)}
+.screen.active{display:flex}
+
+.step-pills{display:flex;gap:6px;justify-content:center;padding:12px 16px 0}
+.pill{height:4px;border-radius:2px;background:var(--bdr2);flex:1;transition:background .3s}
+.pill.done{background:var(--accent)}
+.pill.active{background:var(--brand)}
+
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 6px;font-size:12px;color:var(--mu)}
+.back-btn{width:34px;height:34px;border-radius:50%;background:var(--sur2);border:0.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;margin:8px 16px 0}
+
+.welcome-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px 20px;text-align:center}
+.hero-icon{width:80px;height:80px;background:var(--brand);border-radius:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.hero-title{font-size:26px;font-weight:500;color:var(--tx);line-height:1.2;margin-bottom:12px}
+.hero-sub{font-size:14px;color:var(--mu);line-height:1.6;max-width:280px}
+.feature-row{display:flex;flex-direction:column;gap:10px;width:100%;margin:24px 0}
+.feat{display:flex;align-items:center;gap:12px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:12px 14px}
+.feat-ic{width:36px;height:36px;border-radius:10px;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat-title{font-size:13px;font-weight:500;color:var(--tx)}
+.feat-sub{font-size:11px;color:var(--mu);margin-top:2px}
+.welcome-btns{padding:0 16px 24px;display:flex;flex-direction:column;gap:10px}
+.btn-primary{background:var(--brand);color:#fff;border:none;border-radius:var(--rlg);padding:15px;font-size:15px;font-family:var(--font-sans);font-weight:500;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-outline{background:var(--sur);color:var(--tx);border:0.5px solid var(--bdr2);border-radius:var(--rlg);padding:15px;font-size:15px;font-family:var(--font-sans);font-weight:500;width:100%;cursor:pointer}
+.trust-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--hi);padding:0 16px 16px}
+
+.form-screen{flex:1;display:flex;flex-direction:column}
+.form-head{padding:16px 16px 8px}
+.form-title{font-size:20px;font-weight:500;color:var(--tx);margin-bottom:4px}
+.form-sub{font-size:13px;color:var(--mu)}
+.form-body{flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;color:var(--mu);font-weight:500}
+.field input{background:var(--sur);border:0.5px solid var(--bdr2);border-radius:var(--rmd);padding:11px 12px;font-size:14px;color:var(--tx);font-family:var(--font-sans);outline:none;width:100%}
+.field input:focus{border-color:var(--brand)}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:40px}
+.eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--mu);display:flex;align-items:center}
+.form-foot{padding:12px 16px 20px}
+.terms{font-size:11px;color:var(--hi);text-align:center;line-height:1.5;margin-bottom:12px}
+.terms span{color:var(--accent);cursor:pointer}
+
+.tg-screen{flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 20px}
+.tg-icon-wrap{width:72px;height:72px;background:var(--tg-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:20px auto 16px}
+.tg-title{font-size:20px;font-weight:500;color:var(--tx);text-align:center;margin-bottom:8px}
+.tg-desc{font-size:13px;color:var(--mu);text-align:center;line-height:1.6;margin-bottom:20px}
+.tg-steps{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.tg-step{display:flex;align-items:flex-start;gap:12px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:12px 14px}
+.tg-num{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.tg-step-text{font-size:13px;color:var(--tx);line-height:1.5}
+.tg-step-sub{font-size:11px;color:var(--mu);margin-top:2px}
+.warn-box{width:100%;background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--rmd);padding:12px 14px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start}
+.warn-text{font-size:12px;color:var(--color-text-warning);line-height:1.5}
+.btn-tg{background:var(--tg);color:#fff;border:none;border-radius:var(--rlg);padding:15px;font-size:15px;font-family:var(--font-sans);font-weight:500;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+
+.dash-locked{flex:1;display:flex;flex-direction:column}
+.dash-header{padding:12px 16px;background:var(--brand);display:flex;justify-content:space-between;align-items:center}
+.dash-logo{font-size:15px;font-weight:500;color:#fff;display:flex;align-items:center;gap:8px}
+.pending-badge{background:rgba(245,166,35,0.25);color:#F5A623;border-radius:20px;font-size:10px;padding:3px 10px;font-weight:500}
+.locked-overlay{margin:16px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rxl);padding:20px;text-align:center}
+.lock-icon{width:56px;height:56px;border-radius:50%;background:var(--sur2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.lock-title{font-size:16px;font-weight:500;color:var(--tx);margin-bottom:6px}
+.lock-sub{font-size:12px;color:var(--mu);line-height:1.6;margin-bottom:16px}
+.preview-rows{display:flex;flex-direction:column;gap:6px;margin:0 16px 16px}
+.prev-card{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px;opacity:0.4;filter:blur(1.5px)}
+.prev-bar{height:10px;background:var(--bdr2);border-radius:4px;margin-bottom:6px}
+.prev-bar.short{width:60%}
+.prev-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.prev-cell{height:40px;background:var(--sur2);border-radius:var(--rmd)}
+.activate-btn{margin:0 16px 24px;background:var(--brand);color:#fff;border:none;border-radius:var(--rlg);padding:15px;font-size:15px;font-family:var(--font-sans);font-weight:500;width:calc(100% - 32px);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+
+.nav-tabs{display:flex;background:var(--sur);border-top:0.5px solid var(--bdr);padding:10px 0 6px}
+.nav-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav-t i{font-size:20px;color:var(--hi)}
+.nav-t span{font-size:10px;color:var(--hi)}
+
+.flow-nav{display:flex;gap:8px;justify-content:center;padding:16px;flex-wrap:wrap}
+.fn-btn{background:var(--sur);border:0.5px solid var(--bdr2);border-radius:var(--rmd);padding:8px 14px;font-size:12px;color:var(--mu);cursor:pointer;font-family:var(--font-sans)}
+.fn-btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+
+<h2 class="sr-only">TelEarn app full onboarding flow — welcome screen, registration form, Telegram verification, and locked dashboard with activation button</h2>
+
+<div class="phone">
+  <div class="flow-nav" role="navigation" aria-label="Screen preview navigation">
+    <button class="fn-btn on" onclick="show('welcome')">Welcome</button>
+    <button class="fn-btn" onclick="show('register')">Register</button>
+    <button class="fn-btn" onclick="show('telegram')">Verify</button>
+    <button class="fn-btn" onclick="show('dashboard')">Dashboard</button>
+  </div>
+
+  <div id="s-welcome" class="screen active">
+    <div class="sbar"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:13px" aria-hidden="true"></i></span></div>
+    <div class="welcome-hero">
+      <div class="hero-icon"><i class="ti ti-bolt" style="font-size:34px;color:#00C97A" aria-hidden="true"></i></div>
+      <div class="hero-title">Earn from every call you make</div>
+      <div class="hero-sub">A licensed MVNO platform that routes a share of telecom revenue directly to you.</div>
+      <div class="feature-row">
+        <div class="feat">
+          <div class="feat-ic"><i class="ti ti-sim-card" style="font-size:18px;color:#00A865" aria-hidden="true"></i></div>
+          <div><div class="feat-title">KYC-verified SIM</div><div class="feat-sub">One real SIM assigned to your account</div></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><i class="ti ti-chart-arrows-vertical" style="font-size:18px;color:#00A865" aria-hidden="true"></i></div>
+          <div><div class="feat-title">Live revenue feed</div><div class="feat-sub">Watch fractions stream in real time</div></div>
+        </div>
+        <div class="feat">
+          <div class="feat-ic"><i class="ti ti-wallet" style="font-size:18px;color:#00A865" aria-hidden="true"></i></div>
+          <div><div class="feat-title">Withdraw any currency</div><div class="feat-sub">Payout in your preferred currency</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="welcome-btns">
+      <button class="btn-primary" onclick="show('register')"><i class="ti ti-user-plus" style="font-size:18px" aria-hidden="true"></i> Create account</button>
+      <button class="btn-outline" onclick="show('dashboard')">Sign in</button>
+    </div>
+    <div class="trust-note"><i class="ti ti-shield-check" style="font-size:14px;color:var(--accent)" aria-hidden="true"></i> NCC-licensed · Anti-impersonation verified · Secure</div>
+  </div>
+
+  <div id="s-register" class="screen" style="flex-direction:column">
+    <div class="sbar"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:13px" aria-hidden="true"></i></span></div>
+    <div class="step-pills"><div class="pill done"></div><div class="pill active"></div><div class="pill"></div><div class="pill"></div></div>
+    <div class="back-btn" onclick="show('welcome')" role="button" aria-label="Go back"><i class="ti ti-arrow-left" style="font-size:17px;color:var(--mu)" aria-hidden="true"></i></div>
+    <div class="form-screen">
+      <div class="form-head">
+        <div class="form-title">Create your account</div>
+        <div class="form-sub">Fill in your details to get started</div>
+      </div>
+      <div class="form-body">
+        <div class="field-row">
+          <div class="field"><label>First name</label><input type="text" placeholder="Joshua" /></div>
+          <div class="field"><label>Last name</label><input type="text" placeholder="Ade" /></div>
+        </div>
+        <div class="field"><label>Username</label><input type="text" placeholder="@joshuaade" /></div>
+        <div class="field"><label>Phone number</label><input type="tel" placeholder="+234 800 000 0000" /></div>
+        <div class="field"><label>Email address</label><input type="email" placeholder="you@example.com" /></div>
+        <div class="field">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="pw" placeholder="Min. 8 characters" />
+            <button class="eye-btn" onclick="togglePw()" aria-label="Toggle password visibility"><i class="ti ti-eye" id="eye-ic" style="font-size:17px" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="form-foot">
+        <div class="terms">By registering you agree to our <span>Terms of Service</span> and <span>Privacy Policy</span></div>
+        <button class="btn-primary" onclick="show('telegram')">Continue <i class="ti ti-arrow-right" style="font-size:17px" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-telegram" class="screen" style="flex-direction:column">
+    <div class="sbar"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:13px" aria-hidden="true"></i></span></div>
+    <div class="step-pills"><div class="pill done"></div><div class="pill done"></div><div class="pill active"></div><div class="pill"></div></div>
+    <div class="back-btn" onclick="show('register')" role="button" aria-label="Go back"><i class="ti ti-arrow-left" style="font-size:17px;color:var(--mu)" aria-hidden="true"></i></div>
+    <div class="tg-screen">
+      <div class="tg-icon-wrap"><i class="ti ti-brand-telegram" style="font-size:32px;color:#229ED9" aria-hidden="true"></i></div>
+      <div class="tg-title">Verify on Telegram</div>
+      <div class="tg-desc">To protect you from impersonators, your registration must be confirmed by our verified agent on Telegram.</div>
+      <div class="warn-box">
+        <i class="ti ti-alert-triangle" style="font-size:18px;color:var(--color-text-warning);flex-shrink:0;margin-top:1px" aria-hidden="true"></i>
+        <div class="warn-text">Only accept assistance from the verified account below. We will never ask for your password or payment to register.</div>
+      </div>
+      <div class="tg-steps">
+        <div class="tg-step">
+          <div class="tg-num">1</div>
+          <div><div class="tg-step-text">Tap the button below to open our official Telegram</div><div class="tg-step-sub">A pre-filled message will open for you</div></div>
+        </div>
+        <div class="tg-step">
+          <div class="tg-num">2</div>
+          <div><div class="tg-step-text">Send your full name, username &amp; phone number</div><div class="tg-step-sub">Exactly as entered in your registration form</div></div>
+        </div>
+        <div class="tg-step">
+          <div class="tg-num">3</div>
+          <div><div class="tg-step-text">Our agent will verify and activate your account</div><div class="tg-step-sub">Usually within a few minutes during working hours</div></div>
+        </div>
+      </div>
+      <button class="btn-tg" onclick="openLink('https://t.me/+2349063285240')">
+        <i class="ti ti-brand-telegram" style="font-size:20px" aria-hidden="true"></i> Message verified agent
+      </button>
+      <button class="btn-outline" style="width:100%" onclick="show('dashboard')">I've sent my details — continue</button>
+    </div>
+  </div>
+
+  <div id="s-dashboard" class="screen" style="flex-direction:column">
+    <div class="sbar" style="background:var(--brand);color:rgba(255,255,255,0.6)"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:13px" aria-hidden="true"></i></span></div>
+    <div class="dash-locked">
+      <div class="dash-header">
+        <div class="dash-logo"><i class="ti ti-bolt" style="font-size:18px;color:#00C97A" aria-hidden="true"></i> TelEarn</div>
+        <div class="pending-badge"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> Pending activation</div>
+      </div>
+      <div style="padding:16px">
+        <div class="locked-overlay">
+          <div class="lock-icon"><i class="ti ti-lock" style="font-size:24px;color:var(--mu)" aria-hidden="true"></i></div>
+          <div class="lock-title">Dashboard locked</div>
+          <div class="lock-sub">Your account is registered but not yet activated. Tap below to message our verified Telegram agent and unlock full access.</div>
+          <button class="btn-tg" style="margin-bottom:0" onclick="openLink('https://t.me/+2349063285240')">
+            <i class="ti ti-brand-telegram" style="font-size:18px" aria-hidden="true"></i> Activate via Telegram
+          </button>
+        </div>
+      </div>
+      <div style="padding:0 16px 8px;font-size:12px;color:var(--mu);font-weight:500">Preview — unlocks after activation</div>
+      <div class="preview-rows">
+        <div class="prev-card">
+          <div class="prev-bar"></div>
+          <div class="prev-bar short"></div>
+          <div class="prev-row"><div class="prev-cell"></div><div class="prev-cell"></div></div>
+        </div>
+        <div class="prev-card">
+          <div class="prev-bar" style="width:80%"></div>
+          <div class="prev-row"><div class="prev-cell"></div><div class="prev-cell"></div></div>
+        </div>
+      </div>
+      <div class="nav-tabs">
+        <div class="nav-t"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
+        <div class="nav-t"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Analytics</span></div>
+        <div class="nav-t"><i class="ti ti-sim-card" aria-hidden="true"></i><span>My SIM</span></div>
+        <div class="nav-t"><i class="ti ti-wallet" aria-hidden="true"></i><span>Wallet</span></div>
+        <div class="nav-t"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(s){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  document.getElementById('s-'+s).classList.add('active');
+  document.querySelectorAll('.fn-btn').forEach(b=>{
+    b.classList.toggle('on', b.getAttribute('onclick').includes("'"+s+"'"));
+  });
+}
+function togglePw(){
+  const pw=document.getElementById('pw');
+  const ic=document.getElementById('eye-ic');
+  if(pw.type==='password'){pw.type='text';ic.className='ti ti-eye-off';}
+  else{pw.type='password';ic.className='ti ti-eye';}
+}
+</script>
