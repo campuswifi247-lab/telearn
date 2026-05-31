@@ -1,252 +1,1030 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>TelEarn — Earn From Every Call</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css"/>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{
-  --brand:#0D3D2B;--brand2:#1A5C40;--accent:#00C97A;--accent-dim:#00C97A18;
-  --tg:#229ED9;--tg-dim:#229ED918;
-  --sur:var(--color-background-primary);--sur2:var(--color-background-secondary);
-  --bdr:var(--color-border-tertiary);--bdr2:var(--color-border-secondary);
-  --tx:var(--color-text-primary);--mu:var(--color-text-secondary);--hi:var(--color-text-tertiary);
-  --rmd:var(--border-radius-md);--rlg:var(--border-radius-lg);--rxl:var(--border-radius-xl)
+  --brand:#0D3D2B;--brand2:#1A5C40;--brand3:#0a2e1f;
+  --accent:#00C97A;--accent-dim:rgba(0,201,122,0.12);--accent-mid:#00A865;
+  --tg:#229ED9;--tg-dim:rgba(34,158,217,0.12);
+  --amber:#F5A623;--amber-dim:rgba(245,166,35,0.12);
+  --danger:#E24B4A;--danger-dim:rgba(226,75,74,0.1);
+  --bg:#F2F0EA;--sur:#ffffff;--sur2:#F7F6F2;--sur3:#EDECE8;
+  --bdr:rgba(0,0,0,0.08);--bdr2:rgba(0,0,0,0.15);
+  --tx:#1A1A1A;--mu:#6B6B6B;--hi:#A0A0A0;
+  --rmd:8px;--rlg:14px;--rxl:20px
 }
-body{font-family:var(--font-sans);background:var(--color-background-tertiary)}
-.phone{max-width:390px;margin:0 auto;background:var(--color-background-tertiary)}
-.screen{display:none;flex-direction:column;min-height:700px;background:var(--color-background-tertiary)}
+html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;overflow:hidden}
+.screen{display:none;flex-direction:column;min-height:100vh;background:var(--bg)}
 .screen.active{display:flex}
 
-.step-pills{display:flex;gap:6px;justify-content:center;padding:12px 16px 0}
-.pill{height:4px;border-radius:2px;background:var(--bdr2);flex:1;transition:background .3s}
-.pill.done{background:var(--accent)}
-.pill.active{background:var(--brand)}
+/* STATUS BAR */
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 6px;font-size:12px;font-weight:600;color:var(--tx)}
+.sbar.light{color:rgba(255,255,255,0.8)}
+.sbar-r{display:flex;align-items:center;gap:5px}
 
-.sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 6px;font-size:12px;color:var(--mu)}
-.back-btn{width:34px;height:34px;border-radius:50%;background:var(--sur2);border:0.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;margin:8px 16px 0}
+/* ============================================================
+   SCREEN 1 — WELCOME
+   ============================================================ */
+#s-welcome{background:var(--brand3)}
+.welcome-body{flex:1;display:flex;flex-direction:column;padding:0 24px 0}
+.welcome-logo{display:flex;align-items:center;gap:10px;padding:8px 0 24px}
+.wl-icon{width:42px;height:42px;background:var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center}
+.wl-name{font-size:20px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.wl-tag{font-size:10px;color:rgba(255,255,255,0.5);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.welcome-hero{text-align:center;padding:20px 0 28px}
+.wh-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,201,122,0.15);border:0.5px solid rgba(0,201,122,0.3);border-radius:20px;padding:5px 14px;font-size:11px;color:var(--accent);font-weight:600;margin-bottom:20px}
+.wh-title{font-size:30px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:-0.5px;margin-bottom:12px}
+.wh-sub{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.65;max-width:300px;margin:0 auto}
+.welcome-features{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.wf-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.08);border-radius:var(--rlg);padding:14px 16px}
+.wf-icon{width:38px;height:38px;border-radius:10px;background:var(--accent-dim);border:0.5px solid rgba(0,201,122,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wf-title{font-size:13px;font-weight:600;color:#fff}
+.wf-sub{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px}
+.cashback-pill{background:rgba(0,201,122,0.12);border:0.5px solid rgba(0,201,122,0.25);border-radius:var(--rlg);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.cp-left{font-size:12px;color:rgba(255,255,255,0.6)}
+.cp-amount{font-size:22px;font-weight:700;color:var(--accent)}
+.cp-note{font-size:10px;color:rgba(255,255,255,0.4);margin-top:1px}
+.welcome-btns{display:flex;flex-direction:column;gap:10px;padding:0 24px 32px}
+.btn-green{background:var(--accent);color:#fff;border:none;border-radius:var(--rlg);padding:16px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;letter-spacing:-0.2px}
+.btn-ghost{background:rgba(255,255,255,0.07);color:#fff;border:0.5px solid rgba(255,255,255,0.15);border-radius:var(--rlg);padding:15px;font-size:15px;font-weight:600;width:100%}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:rgba(255,255,255,0.35);padding-bottom:16px}
 
-.welcome-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px 20px;text-align:center}
-.hero-icon{width:80px;height:80px;background:var(--brand);border-radius:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
-.hero-title{font-size:26px;font-weight:500;color:var(--tx);line-height:1.2;margin-bottom:12px}
-.hero-sub{font-size:14px;color:var(--mu);line-height:1.6;max-width:280px}
-.feature-row{display:flex;flex-direction:column;gap:10px;width:100%;margin:24px 0}
-.feat{display:flex;align-items:center;gap:12px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:12px 14px}
-.feat-ic{width:36px;height:36px;border-radius:10px;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.feat-title{font-size:13px;font-weight:500;color:var(--tx)}
-.feat-sub{font-size:11px;color:var(--mu);margin-top:2px}
-.welcome-btns{padding:0 16px 24px;display:flex;flex-direction:column;gap:10px}
-.btn-primary{background:var(--brand);color:#fff;border:none;border-radius:var(--rlg);padding:15px;font-size:15px;font-family:var(--font-sans);font-weight:500;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-outline{background:var(--sur);color:var(--tx);border:0.5px solid var(--bdr2);border-radius:var(--rlg);padding:15px;font-size:15px;font-family:var(--font-sans);font-weight:500;width:100%;cursor:pointer}
-.trust-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--hi);padding:0 16px 16px}
+/* ============================================================
+   SIGN IN
+   ============================================================ */
+#s-signin{background:var(--bg)}
+.form-header{padding:20px 20px 8px;display:flex;align-items:center;gap:14px}
+.back-circle{width:38px;height:38px;border-radius:50%;background:var(--sur);border:0.5px solid var(--bdr2);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.fh-title{font-size:22px;font-weight:700;color:var(--tx);letter-spacing:-0.4px}
+.fh-sub{font-size:13px;color:var(--mu);margin-top:2px}
+.form-body{flex:1;padding:20px 20px 0;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:0.5px}
+.field input{background:var(--sur);border:0.5px solid var(--bdr2);border-radius:var(--rmd);padding:13px 14px;font-size:15px;color:var(--tx);outline:none;transition:border-color .2s;width:100%}
+.field input:focus{border-color:var(--accent)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:46px}
+.eye-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--hi);display:flex;align-items:center;padding:4px}
+.form-foot{padding:16px 20px 32px;display:flex;flex-direction:column;gap:12px}
+.btn-primary{background:var(--brand);color:#fff;border:none;border-radius:var(--rlg);padding:16px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.forgot-link{text-align:center;font-size:13px;color:var(--mu)}
+.forgot-link span{color:var(--accent);font-weight:600;cursor:pointer}
+.divider{display:flex;align-items:center;gap:12px;color:var(--hi);font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:0.5px;background:var(--bdr2)}
 
-.form-screen{flex:1;display:flex;flex-direction:column}
-.form-head{padding:16px 16px 8px}
-.form-title{font-size:20px;font-weight:500;color:var(--tx);margin-bottom:4px}
-.form-sub{font-size:13px;color:var(--mu)}
-.form-body{flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:12px}
-.field{display:flex;flex-direction:column;gap:5px}
-.field label{font-size:12px;color:var(--mu);font-weight:500}
-.field input{background:var(--sur);border:0.5px solid var(--bdr2);border-radius:var(--rmd);padding:11px 12px;font-size:14px;color:var(--tx);font-family:var(--font-sans);outline:none;width:100%}
-.field input:focus{border-color:var(--brand)}
-.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pass-wrap{position:relative}
-.pass-wrap input{padding-right:40px}
-.eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--mu);display:flex;align-items:center}
-.form-foot{padding:12px 16px 20px}
-.terms{font-size:11px;color:var(--hi);text-align:center;line-height:1.5;margin-bottom:12px}
-.terms span{color:var(--accent);cursor:pointer}
+/* ============================================================
+   REGISTER
+   ============================================================ */
+.progress-bar{display:flex;gap:5px;padding:8px 20px 0}
+.pb-seg{flex:1;height:3px;border-radius:2px;background:var(--bdr2);transition:background .3s}
+.pb-seg.done{background:var(--accent)}
+.pb-seg.active{background:var(--brand)}
 
-.tg-screen{flex:1;display:flex;flex-direction:column;align-items:center;padding:24px 20px}
-.tg-icon-wrap{width:72px;height:72px;background:var(--tg-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:20px auto 16px}
-.tg-title{font-size:20px;font-weight:500;color:var(--tx);text-align:center;margin-bottom:8px}
-.tg-desc{font-size:13px;color:var(--mu);text-align:center;line-height:1.6;margin-bottom:20px}
+/* ============================================================
+   TELEGRAM VERIFY
+   ============================================================ */
+.tg-body{flex:1;padding:20px;display:flex;flex-direction:column;align-items:center}
+.tg-icon-wrap{width:80px;height:80px;background:var(--tg-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;border:0.5px solid rgba(34,158,217,0.2)}
+.tg-title{font-size:22px;font-weight:700;color:var(--tx);text-align:center;letter-spacing:-0.3px;margin-bottom:8px}
+.tg-sub{font-size:13px;color:var(--mu);text-align:center;line-height:1.65;margin-bottom:20px}
+.warn-box{width:100%;background:rgba(245,166,35,0.08);border:0.5px solid rgba(245,166,35,0.3);border-radius:var(--rmd);padding:14px;display:flex;gap:10px;margin-bottom:20px}
+.warn-text{font-size:12px;color:#9A6600;line-height:1.6}
 .tg-steps{width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.tg-step{display:flex;align-items:flex-start;gap:12px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:12px 14px}
-.tg-num{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.tg-step-text{font-size:13px;color:var(--tx);line-height:1.5}
-.tg-step-sub{font-size:11px;color:var(--mu);margin-top:2px}
-.warn-box{width:100%;background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--rmd);padding:12px 14px;margin-bottom:20px;display:flex;gap:10px;align-items:flex-start}
-.warn-text{font-size:12px;color:var(--color-text-warning);line-height:1.5}
-.btn-tg{background:var(--tg);color:#fff;border:none;border-radius:var(--rlg);padding:15px;font-size:15px;font-family:var(--font-sans);font-weight:500;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.tg-step{display:flex;align-items:flex-start;gap:12px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px}
+.ts-num{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ts-title{font-size:13px;font-weight:600;color:var(--tx)}
+.ts-sub{font-size:11px;color:var(--mu);margin-top:3px;line-height:1.5}
+.btn-tg{background:var(--tg);color:#fff;border:none;border-radius:var(--rlg);padding:16px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-bottom:10px}
+.btn-outline-dark{background:var(--sur);color:var(--tx);border:0.5px solid var(--bdr2);border-radius:var(--rlg);padding:15px;font-size:14px;font-weight:600;width:100%}
 
-.dash-locked{flex:1;display:flex;flex-direction:column}
-.dash-header{padding:12px 16px;background:var(--brand);display:flex;justify-content:space-between;align-items:center}
-.dash-logo{font-size:15px;font-weight:500;color:#fff;display:flex;align-items:center;gap:8px}
-.pending-badge{background:rgba(245,166,35,0.25);color:#F5A623;border-radius:20px;font-size:10px;padding:3px 10px;font-weight:500}
-.locked-overlay{margin:16px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rxl);padding:20px;text-align:center}
-.lock-icon{width:56px;height:56px;border-radius:50%;background:var(--sur2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-.lock-title{font-size:16px;font-weight:500;color:var(--tx);margin-bottom:6px}
-.lock-sub{font-size:12px;color:var(--mu);line-height:1.6;margin-bottom:16px}
-.preview-rows{display:flex;flex-direction:column;gap:6px;margin:0 16px 16px}
-.prev-card{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px;opacity:0.4;filter:blur(1.5px)}
-.prev-bar{height:10px;background:var(--bdr2);border-radius:4px;margin-bottom:6px}
-.prev-bar.short{width:60%}
-.prev-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.prev-cell{height:40px;background:var(--sur2);border-radius:var(--rmd)}
-.activate-btn{margin:0 16px 24px;background:var(--brand);color:#fff;border:none;border-radius:var(--rlg);padding:15px;font-size:15px;font-family:var(--font-sans);font-weight:500;width:calc(100% - 32px);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+/* ============================================================
+   DASHBOARD — LOCKED
+   ============================================================ */
+.dash-top{background:var(--brand);padding:14px 20px 20px}
+.dt-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dt-logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#fff}
+.pend-badge{background:rgba(245,166,35,0.2);color:var(--amber);border-radius:20px;font-size:10px;font-weight:700;padding:4px 12px;display:flex;align-items:center;gap:5px}
+.balance-card{background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.12);border-radius:var(--rxl);padding:20px}
+.bc-label{font-size:11px;color:rgba(255,255,255,0.5);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.bc-amount{font-size:34px;font-weight:700;color:#fff;letter-spacing:-1px;margin-bottom:4px}
+.bc-cashback{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:5px}
+.bc-note{font-size:10px;color:rgba(255,255,255,0.35);margin-top:2px}
 
-.nav-tabs{display:flex;background:var(--sur);border-top:0.5px solid var(--bdr);padding:10px 0 6px}
-.nav-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.nav-t i{font-size:20px;color:var(--hi)}
-.nav-t span{font-size:10px;color:var(--hi)}
+.lock-card{margin:16px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rxl);padding:22px;text-align:center}
+.lc-icon{width:60px;height:60px;background:var(--sur2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.lc-title{font-size:17px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.lc-sub{font-size:13px;color:var(--mu);line-height:1.6;margin-bottom:20px}
 
-.flow-nav{display:flex;gap:8px;justify-content:center;padding:16px;flex-wrap:wrap}
-.fn-btn{background:var(--sur);border:0.5px solid var(--bdr2);border-radius:var(--rmd);padding:8px 14px;font-size:12px;color:var(--mu);cursor:pointer;font-family:var(--font-sans)}
-.fn-btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.preview-label{padding:0 20px 8px;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:0.5px;display:flex;align-items:center;gap:6px}
+.preview-blur{padding:0 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.pb-card{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:16px;filter:blur(3px);opacity:0.4;pointer-events:none}
+.pb-bar{height:10px;background:var(--sur3);border-radius:5px;margin-bottom:8px}
+.pb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pb-cell{height:44px;background:var(--sur3);border-radius:var(--rmd)}
+
+/* BOTTOM NAV */
+.bot-nav{display:flex;background:var(--sur);border-top:0.5px solid var(--bdr);padding:10px 0 20px;margin-top:auto}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.bn-item i{font-size:22px;color:var(--hi)}
+.bn-item span{font-size:10px;color:var(--hi);font-weight:500}
+.bn-item.active i{color:var(--brand)}
+.bn-item.active span{color:var(--brand)}
+
+/* ============================================================
+   DASHBOARD — ACTIVE (all tabs share this shell)
+   ============================================================ */
+.active-dash{flex:1;display:flex;flex-direction:column}
+.adash-top{background:var(--brand);padding:14px 20px 20px}
+.at-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.at-greeting{font-size:13px;color:rgba(255,255,255,0.6)}
+.at-name{font-size:18px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.at-notif{width:38px;height:38px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.at-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;position:absolute;top:7px;right:7px;border:1.5px solid var(--brand)}
+.bal-card{background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.12);border-radius:var(--rxl);padding:20px}
+.bal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.bal-label{font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:4px}
+.bal-val{font-size:32px;font-weight:700;color:#fff;letter-spacing:-0.8px}
+.bal-live{display:flex;align-items:center;gap:5px;background:rgba(0,201,122,0.15);border-radius:20px;padding:5px 10px;font-size:11px;color:var(--accent);font-weight:600}
+.live-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.4)}}
+.bal-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bb-item{background:rgba(255,255,255,0.06);border-radius:var(--rmd);padding:10px 12px}
+.bb-label{font-size:10px;color:rgba(255,255,255,0.45);font-weight:600;margin-bottom:3px}
+.bb-val{font-size:15px;font-weight:700;color:#fff}
+.bb-val.green{color:var(--accent)}
+
+.dash-content{flex:1;overflow-y:auto;padding:16px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sh-title{font-size:14px;font-weight:700;color:var(--tx)}
+.sh-link{font-size:12px;color:var(--accent);font-weight:600;cursor:pointer}
+
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.qa-card{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.qa-card:active{transform:scale(0.97)}
+.qa-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.qa-title{font-size:13px;font-weight:700;color:var(--tx)}
+.qa-sub{font-size:11px;color:var(--mu)}
+
+.traffic-card{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:16px;margin-bottom:10px}
+.tc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.tc-left{display:flex;align-items:center;gap:10px}
+.tc-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.tc-name{font-size:14px;font-weight:700;color:var(--tx)}
+.tc-sub{font-size:11px;color:var(--mu);margin-top:2px}
+.tc-badges{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.badge{font-size:10px;border-radius:20px;padding:3px 10px;font-weight:700}
+.badge-top{background:var(--brand);color:#fff;display:flex;align-items:center;gap:3px}
+.badge-high{background:var(--accent-dim);color:var(--accent-mid)}
+.badge-med{background:var(--amber-dim);color:#9A6600}
+.tc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tc-cell{background:var(--sur2);border-radius:var(--rmd);padding:12px}
+.tcc-label{font-size:11px;color:var(--mu);margin-bottom:4px}
+.tcc-val{font-size:16px;font-weight:700;color:var(--tx)}
+.tcc-sub{font-size:10px;color:var(--hi);margin-top:2px}
+.tcc-earn{color:var(--accent)}
+.tcc-change{font-size:10px;color:var(--accent);margin-top:2px;display:flex;align-items:center;gap:3px}
+
+.feed-card{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);overflow:hidden;margin-bottom:18px}
+.feed-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:0.5px solid var(--bdr)}
+.feed-item:last-child{border-bottom:none}
+.fi-left{display:flex;align-items:center;gap:10px}
+.fi-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fi-call{background:var(--accent-dim)}
+.fi-data{background:var(--amber-dim)}
+.fi-sms{background:var(--tg-dim)}
+.fi-id{font-size:12px;font-weight:700;color:var(--tx)}
+.fi-meta{font-size:10px;color:var(--hi);margin-top:2px}
+.fi-earn{font-size:13px;font-weight:700;color:var(--accent)}
+.fi-dur{font-size:10px;color:var(--mu);text-align:right;margin-top:2px}
+
+/* WALLET SCREEN */
+.wallet-hero{background:var(--brand);padding:14px 20px 24px}
+.wh-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.wh-title-txt{font-size:18px;font-weight:700;color:#fff}
+.wallet-balance{text-align:center;padding:10px 0}
+.wb-label{font-size:12px;color:rgba(255,255,255,0.55);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.wb-amount{font-size:44px;font-weight:700;color:#fff;letter-spacing:-1.5px}
+.wb-cashback{background:rgba(0,201,122,0.15);border:0.5px solid rgba(0,201,122,0.25);border-radius:20px;padding:6px 16px;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--accent);font-weight:600;margin-top:8px}
+
+.wallet-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:16px 16px 8px}
+.wa-btn{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .15s}
+.wa-btn:active{transform:scale(0.96)}
+.wa-icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.wa-label{font-size:11px;font-weight:700;color:var(--tx);text-align:center}
+
+.withdraw-card{margin:8px 16px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rxl);padding:20px}
+.wc-title{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:4px}
+.wc-sub{font-size:12px;color:var(--mu);margin-bottom:16px;line-height:1.5}
+.wc-methods{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.wm-item{display:flex;align-items:center;gap:12px;background:var(--sur2);border-radius:var(--rmd);padding:12px 14px;cursor:pointer;transition:background .15s}
+.wm-item:active{background:var(--sur3)}
+.wm-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wm-name{font-size:13px;font-weight:700;color:var(--tx)}
+.wm-note{font-size:11px;color:var(--mu);margin-top:2px}
+.wm-arrow{margin-left:auto;color:var(--hi)}
+.cashback-info{background:var(--accent-dim);border:0.5px solid rgba(0,201,122,0.2);border-radius:var(--rmd);padding:14px;display:flex;gap:10px;align-items:flex-start}
+.ci-text{font-size:12px;color:#0A6040;line-height:1.6}
+
+.tx-list{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px}
+.tx-item{display:flex;align-items:center;justify-content:space-between;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px}
+.txi-left{display:flex;align-items:center;gap:10px}
+.txi-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.txi-title{font-size:13px;font-weight:700;color:var(--tx)}
+.txi-date{font-size:10px;color:var(--hi);margin-top:2px}
+.txi-amount{font-size:14px;font-weight:700}
+.txi-amount.green{color:var(--accent-mid)}
+.txi-amount.pend{color:var(--amber)}
+
+/* SIM SCREEN */
+.sim-hero{background:var(--brand);padding:14px 20px 24px}
+.sim-card{background:rgba(255,255,255,0.08);border:0.5px solid rgba(255,255,255,0.15);border-radius:var(--rxl);padding:20px;position:relative;overflow:hidden}
+.sc-inner::before{content:'';position:absolute;top:-20px;right:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.sc-chip{width:32px;height:24px;background:rgba(255,215,0,0.6);border-radius:5px;margin-bottom:16px}
+.sc-number{font-size:15px;font-weight:700;color:#fff;letter-spacing:2px;margin-bottom:12px}
+.sc-row{display:flex;justify-content:space-between;align-items:flex-end}
+.sc-label{font-size:9px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.5px}
+.sc-val{font-size:12px;color:#fff;font-weight:600;margin-top:2px}
+.sc-network{font-size:13px;font-weight:700;color:var(--accent)}
+.kyc-badge{display:flex;align-items:center;gap:5px;background:rgba(0,201,122,0.15);border-radius:20px;padding:5px 10px;font-size:11px;color:var(--accent);font-weight:600}
+
+.sim-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 16px 8px}
+.ss-card{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px}
+.ss-label{font-size:11px;color:var(--mu);font-weight:600;margin-bottom:4px}
+.ss-val{font-size:18px;font-weight:700;color:var(--tx)}
+.ss-sub{font-size:10px;color:var(--hi);margin-top:2px}
+.ss-val.green{color:var(--accent-mid)}
+
+/* ANALYTICS SCREEN */
+.analytics-content{flex:1;padding:16px;overflow-y:auto}
+.chart-wrap{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:16px;margin-bottom:14px}
+.cw-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cw-title{font-size:14px;font-weight:700;color:var(--tx)}
+.cw-legend{display:flex;gap:12px}
+.cl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mu)}
+.cl-dot{width:8px;height:8px;border-radius:2px}
+.period-tabs{display:flex;gap:4px;background:var(--sur2);border-radius:var(--rmd);padding:3px}
+.pt-tab{padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;color:var(--mu);cursor:pointer;border:none;background:none;font-family:inherit}
+.pt-tab.active{background:var(--sur);color:var(--tx)}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sg-card{background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px}
+.sg-label{font-size:11px;color:var(--mu);font-weight:600;margin-bottom:4px}
+.sg-val{font-size:20px;font-weight:700;color:var(--tx)}
+.sg-change{font-size:11px;color:var(--accent);margin-top:3px;display:flex;align-items:center;gap:3px;font-weight:600}
+.sg-change.neg{color:var(--danger)}
+
+/* PROFILE SCREEN */
+.profile-hero{background:var(--brand);padding:14px 20px 28px;text-align:center}
+.prof-avatar{width:70px;height:70px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:26px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,0.2)}
+.prof-name{font-size:18px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.prof-username{font-size:13px;color:rgba(255,255,255,0.55);margin-top:3px}
+.prof-status{display:inline-flex;align-items:center;gap:5px;margin-top:10px;background:rgba(0,201,122,0.15);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--accent);font-weight:600}
+
+.menu-list{padding:16px;display:flex;flex-direction:column;gap:8px}
+.menu-item{display:flex;align-items:center;gap:12px;background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px 16px;cursor:pointer}
+.mi-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mi-title{font-size:14px;font-weight:700;color:var(--tx)}
+.mi-sub{font-size:11px;color:var(--mu);margin-top:2px}
+.mi-arrow{margin-left:auto;color:var(--hi)}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:flex-end;justify-content:center;z-index:100;opacity:0;pointer-events:none;transition:opacity .25s;max-width:430px;margin:0 auto}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-sheet{background:var(--sur);border-radius:24px 24px 0 0;padding:0 20px 36px;width:100%;transform:translateY(30px);transition:transform .25s}
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:var(--bdr2);border-radius:2px;margin:12px auto 20px}
+.modal-title{font-size:18px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--mu);line-height:1.6;margin-bottom:20px}
+
+/* WITHDRAW MODAL */
+.amount-display{background:var(--sur2);border-radius:var(--rlg);padding:20px;text-align:center;margin-bottom:16px}
+.ad-label{font-size:12px;color:var(--mu);font-weight:600;margin-bottom:6px}
+.ad-amount{font-size:36px;font-weight:700;color:var(--accent);letter-spacing:-1px}
+.ad-note{font-size:11px;color:var(--hi);margin-top:4px}
+.input-wrap{background:var(--sur2);border:0.5px solid var(--bdr2);border-radius:var(--rmd);padding:13px 14px;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.input-wrap input{background:none;border:none;outline:none;font-size:15px;color:var(--tx);flex:1;font-family:inherit}
+.select-wrap{background:var(--sur2);border:0.5px solid var(--bdr2);border-radius:var(--rmd);padding:13px 14px;display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.select-wrap select{background:none;border:none;outline:none;font-size:14px;color:var(--tx);flex:1;font-family:inherit}
 </style>
+</head>
+<body>
+<div class="app" id="app">
 
-<h2 class="sr-only">TelEarn app full onboarding flow — welcome screen, registration form, Telegram verification, and locked dashboard with activation button</h2>
-
-<div class="phone">
-  <div class="flow-nav" role="navigation" aria-label="Screen preview navigation">
-    <button class="fn-btn on" onclick="show('welcome')">Welcome</button>
-    <button class="fn-btn" onclick="show('register')">Register</button>
-    <button class="fn-btn" onclick="show('telegram')">Verify</button>
-    <button class="fn-btn" onclick="show('dashboard')">Dashboard</button>
+<!-- ======================================================
+     SCREEN: WELCOME
+     ====================================================== -->
+<div id="s-welcome" class="screen active">
+  <div class="sbar light" style="background:var(--brand3)">
+    <span>9:41</span>
+    <div class="sbar-r">
+      <i class="ti ti-wifi" style="font-size:14px"></i>
+      <i class="ti ti-battery-3" style="font-size:14px"></i>
+    </div>
   </div>
-
-  <div id="s-welcome" class="screen active">
-    <div class="sbar"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:13px" aria-hidden="true"></i></span></div>
+  <div class="welcome-body">
+    <div class="welcome-logo">
+      <div class="wl-icon"><i class="ti ti-bolt" style="font-size:20px;color:#0D3D2B"></i></div>
+      <div>
+        <div class="wl-name">TelEarn</div>
+        <div class="wl-tag">Revenue Platform</div>
+      </div>
+    </div>
     <div class="welcome-hero">
-      <div class="hero-icon"><i class="ti ti-bolt" style="font-size:34px;color:#00C97A" aria-hidden="true"></i></div>
-      <div class="hero-title">Earn from every call you make</div>
-      <div class="hero-sub">A licensed MVNO platform that routes a share of telecom revenue directly to you.</div>
-      <div class="feature-row">
-        <div class="feat">
-          <div class="feat-ic"><i class="ti ti-sim-card" style="font-size:18px;color:#00A865" aria-hidden="true"></i></div>
-          <div><div class="feat-title">KYC-verified SIM</div><div class="feat-sub">One real SIM assigned to your account</div></div>
+      <div class="wh-badge"><i class="ti ti-shield-check" style="font-size:13px"></i> NCC Licensed &amp; Verified</div>
+      <div class="wh-title">Earn from every call you make</div>
+      <div class="wh-sub">A licensed MVNO platform that routes real telecom revenue directly to your account — instantly.</div>
+    </div>
+    <div class="welcome-features">
+      <div class="wf-item">
+        <div class="wf-icon"><i class="ti ti-sim-card" style="font-size:20px;color:var(--accent)"></i></div>
+        <div>
+          <div class="wf-title">KYC-verified SIM assigned to you</div>
+          <div class="wf-sub">One real active SIM linked to your identity</div>
         </div>
-        <div class="feat">
-          <div class="feat-ic"><i class="ti ti-chart-arrows-vertical" style="font-size:18px;color:#00A865" aria-hidden="true"></i></div>
-          <div><div class="feat-title">Live revenue feed</div><div class="feat-sub">Watch fractions stream in real time</div></div>
+      </div>
+      <div class="wf-item">
+        <div class="wf-icon"><i class="ti ti-chart-arrows-vertical" style="font-size:20px;color:var(--accent)"></i></div>
+        <div>
+          <div class="wf-title">Live revenue streaming</div>
+          <div class="wf-sub">Watch earnings flow in real time per call</div>
         </div>
-        <div class="feat">
-          <div class="feat-ic"><i class="ti ti-wallet" style="font-size:18px;color:#00A865" aria-hidden="true"></i></div>
-          <div><div class="feat-title">Withdraw any currency</div><div class="feat-sub">Payout in your preferred currency</div></div>
+      </div>
+      <div class="wf-item">
+        <div class="wf-icon"><i class="ti ti-wallet" style="font-size:20px;color:var(--accent)"></i></div>
+        <div>
+          <div class="wf-title">Withdraw in any currency</div>
+          <div class="wf-sub">USD, NGN, GBP, EUR — your choice</div>
         </div>
       </div>
     </div>
-    <div class="welcome-btns">
-      <button class="btn-primary" onclick="show('register')"><i class="ti ti-user-plus" style="font-size:18px" aria-hidden="true"></i> Create account</button>
-      <button class="btn-outline" onclick="show('dashboard')">Sign in</button>
-    </div>
-    <div class="trust-note"><i class="ti ti-shield-check" style="font-size:14px;color:var(--accent)" aria-hidden="true"></i> NCC-licensed · Anti-impersonation verified · Secure</div>
-  </div>
-
-  <div id="s-register" class="screen" style="flex-direction:column">
-    <div class="sbar"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:13px" aria-hidden="true"></i></span></div>
-    <div class="step-pills"><div class="pill done"></div><div class="pill active"></div><div class="pill"></div><div class="pill"></div></div>
-    <div class="back-btn" onclick="show('welcome')" role="button" aria-label="Go back"><i class="ti ti-arrow-left" style="font-size:17px;color:var(--mu)" aria-hidden="true"></i></div>
-    <div class="form-screen">
-      <div class="form-head">
-        <div class="form-title">Create your account</div>
-        <div class="form-sub">Fill in your details to get started</div>
+    <div class="cashback-pill">
+      <div>
+        <div class="cp-left">Welcome cashback waiting for you</div>
+        <div class="cp-note">Credited after account activation</div>
       </div>
-      <div class="form-body">
-        <div class="field-row">
-          <div class="field"><label>First name</label><input type="text" placeholder="Joshua" /></div>
-          <div class="field"><label>Last name</label><input type="text" placeholder="Ade" /></div>
-        </div>
-        <div class="field"><label>Username</label><input type="text" placeholder="@joshuaade" /></div>
-        <div class="field"><label>Phone number</label><input type="tel" placeholder="+234 800 000 0000" /></div>
-        <div class="field"><label>Email address</label><input type="email" placeholder="you@example.com" /></div>
-        <div class="field">
-          <label>Password</label>
-          <div class="pass-wrap">
-            <input type="password" id="pw" placeholder="Min. 8 characters" />
-            <button class="eye-btn" onclick="togglePw()" aria-label="Toggle password visibility"><i class="ti ti-eye" id="eye-ic" style="font-size:17px" aria-hidden="true"></i></button>
-          </div>
-        </div>
-      </div>
-      <div class="form-foot">
-        <div class="terms">By registering you agree to our <span>Terms of Service</span> and <span>Privacy Policy</span></div>
-        <button class="btn-primary" onclick="show('telegram')">Continue <i class="ti ti-arrow-right" style="font-size:17px" aria-hidden="true"></i></button>
+      <div style="text-align:right">
+        <div class="cp-amount">$12.00</div>
+        <div class="cp-note">FREE bonus</div>
       </div>
     </div>
   </div>
-
-  <div id="s-telegram" class="screen" style="flex-direction:column">
-    <div class="sbar"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:13px" aria-hidden="true"></i></span></div>
-    <div class="step-pills"><div class="pill done"></div><div class="pill done"></div><div class="pill active"></div><div class="pill"></div></div>
-    <div class="back-btn" onclick="show('register')" role="button" aria-label="Go back"><i class="ti ti-arrow-left" style="font-size:17px;color:var(--mu)" aria-hidden="true"></i></div>
-    <div class="tg-screen">
-      <div class="tg-icon-wrap"><i class="ti ti-brand-telegram" style="font-size:32px;color:#229ED9" aria-hidden="true"></i></div>
-      <div class="tg-title">Verify on Telegram</div>
-      <div class="tg-desc">To protect you from impersonators, your registration must be confirmed by our verified agent on Telegram.</div>
-      <div class="warn-box">
-        <i class="ti ti-alert-triangle" style="font-size:18px;color:var(--color-text-warning);flex-shrink:0;margin-top:1px" aria-hidden="true"></i>
-        <div class="warn-text">Only accept assistance from the verified account below. We will never ask for your password or payment to register.</div>
-      </div>
-      <div class="tg-steps">
-        <div class="tg-step">
-          <div class="tg-num">1</div>
-          <div><div class="tg-step-text">Tap the button below to open our official Telegram</div><div class="tg-step-sub">A pre-filled message will open for you</div></div>
-        </div>
-        <div class="tg-step">
-          <div class="tg-num">2</div>
-          <div><div class="tg-step-text">Send your full name, username &amp; phone number</div><div class="tg-step-sub">Exactly as entered in your registration form</div></div>
-        </div>
-        <div class="tg-step">
-          <div class="tg-num">3</div>
-          <div><div class="tg-step-text">Our agent will verify and activate your account</div><div class="tg-step-sub">Usually within a few minutes during working hours</div></div>
-        </div>
-      </div>
-      <button class="btn-tg" onclick="openLink('https://t.me/+2349063285240')">
-        <i class="ti ti-brand-telegram" style="font-size:20px" aria-hidden="true"></i> Message verified agent
-      </button>
-      <button class="btn-outline" style="width:100%" onclick="show('dashboard')">I've sent my details — continue</button>
-    </div>
+  <div class="welcome-btns">
+    <button class="btn-green" onclick="go('s-register')">
+      <i class="ti ti-user-plus" style="font-size:18px"></i> Create account — it's free
+    </button>
+    <button class="btn-ghost" onclick="go('s-signin')">Sign in to my account</button>
   </div>
-
-  <div id="s-dashboard" class="screen" style="flex-direction:column">
-    <div class="sbar" style="background:var(--brand);color:rgba(255,255,255,0.6)"><span>9:41</span><span style="display:flex;align-items:center;gap:5px"><i class="ti ti-wifi" style="font-size:13px" aria-hidden="true"></i><i class="ti ti-battery-3" style="font-size:13px" aria-hidden="true"></i></span></div>
-    <div class="dash-locked">
-      <div class="dash-header">
-        <div class="dash-logo"><i class="ti ti-bolt" style="font-size:18px;color:#00C97A" aria-hidden="true"></i> TelEarn</div>
-        <div class="pending-badge"><i class="ti ti-clock" style="font-size:10px" aria-hidden="true"></i> Pending activation</div>
-      </div>
-      <div style="padding:16px">
-        <div class="locked-overlay">
-          <div class="lock-icon"><i class="ti ti-lock" style="font-size:24px;color:var(--mu)" aria-hidden="true"></i></div>
-          <div class="lock-title">Dashboard locked</div>
-          <div class="lock-sub">Your account is registered but not yet activated. Tap below to message our verified Telegram agent and unlock full access.</div>
-          <button class="btn-tg" style="margin-bottom:0" onclick="openLink('https://t.me/+2349063285240')">
-            <i class="ti ti-brand-telegram" style="font-size:18px" aria-hidden="true"></i> Activate via Telegram
-          </button>
-        </div>
-      </div>
-      <div style="padding:0 16px 8px;font-size:12px;color:var(--mu);font-weight:500">Preview — unlocks after activation</div>
-      <div class="preview-rows">
-        <div class="prev-card">
-          <div class="prev-bar"></div>
-          <div class="prev-bar short"></div>
-          <div class="prev-row"><div class="prev-cell"></div><div class="prev-cell"></div></div>
-        </div>
-        <div class="prev-card">
-          <div class="prev-bar" style="width:80%"></div>
-          <div class="prev-row"><div class="prev-cell"></div><div class="prev-cell"></div></div>
-        </div>
-      </div>
-      <div class="nav-tabs">
-        <div class="nav-t"><i class="ti ti-home" aria-hidden="true"></i><span>Home</span></div>
-        <div class="nav-t"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Analytics</span></div>
-        <div class="nav-t"><i class="ti ti-sim-card" aria-hidden="true"></i><span>My SIM</span></div>
-        <div class="nav-t"><i class="ti ti-wallet" aria-hidden="true"></i><span>Wallet</span></div>
-        <div class="nav-t"><i class="ti ti-user" aria-hidden="true"></i><span>Profile</span></div>
-      </div>
-    </div>
+  <div class="trust-row">
+    <i class="ti ti-lock" style="font-size:13px"></i> 256-bit encrypted &nbsp;·&nbsp;
+    <i class="ti ti-shield" style="font-size:13px"></i> Anti-impersonation verified
   </div>
 </div>
 
+<!-- ======================================================
+     SCREEN: SIGN IN
+     ====================================================== -->
+<div id="s-signin" class="screen">
+  <div class="sbar"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px"></i><i class="ti ti-battery-3" style="font-size:14px"></i></div></div>
+  <div class="form-header">
+    <div class="back-circle" onclick="go('s-welcome')"><i class="ti ti-arrow-left" style="font-size:18px;color:var(--mu)"></i></div>
+    <div>
+      <div class="fh-title">Welcome back</div>
+      <div class="fh-sub">Sign in to your TelEarn account</div>
+    </div>
+  </div>
+  <div class="form-body">
+    <div class="field">
+      <label>Phone number or email</label>
+      <input type="text" placeholder="+234 800 000 0000 or you@mail.com"/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <div class="pw-wrap">
+        <input type="password" id="si-pw" placeholder="Your password"/>
+        <button class="eye-btn" onclick="togglePw('si-pw','si-eye')"><i class="ti ti-eye" id="si-eye" style="font-size:17px"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="form-foot">
+    <button class="btn-primary" onclick="go('s-dash-active')"><i class="ti ti-login" style="font-size:17px"></i> Sign in</button>
+    <div class="forgot-link">Forgot password? <span>Reset it</span></div>
+    <div class="divider">or</div>
+    <div class="forgot-link">New here? <span onclick="go('s-register')">Create account</span></div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN: REGISTER
+     ====================================================== -->
+<div id="s-register" class="screen">
+  <div class="sbar"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px"></i><i class="ti ti-battery-3" style="font-size:14px"></i></div></div>
+  <div class="progress-bar"><div class="pb-seg done"></div><div class="pb-seg active"></div><div class="pb-seg"></div><div class="pb-seg"></div></div>
+  <div class="form-header">
+    <div class="back-circle" onclick="go('s-welcome')"><i class="ti ti-arrow-left" style="font-size:18px;color:var(--mu)"></i></div>
+    <div>
+      <div class="fh-title">Create account</div>
+      <div class="fh-sub">Fill in your details below</div>
+    </div>
+  </div>
+  <div class="form-body">
+    <div class="field-row">
+      <div class="field"><label>First name</label><input type="text" placeholder="Joshua"/></div>
+      <div class="field"><label>Last name</label><input type="text" placeholder="Adebayo"/></div>
+    </div>
+    <div class="field"><label>Username</label><input type="text" placeholder="@joshuaade"/></div>
+    <div class="field"><label>Phone number</label><input type="tel" placeholder="+234 800 000 0000"/></div>
+    <div class="field"><label>Email address</label><input type="email" placeholder="you@example.com"/></div>
+    <div class="field">
+      <label>Password</label>
+      <div class="pw-wrap">
+        <input type="password" id="reg-pw" placeholder="Min. 8 characters"/>
+        <button class="eye-btn" onclick="togglePw('reg-pw','reg-eye')"><i class="ti ti-eye" id="reg-eye" style="font-size:17px"></i></button>
+      </div>
+    </div>
+    <div style="background:var(--accent-dim);border:0.5px solid rgba(0,201,122,0.2);border-radius:var(--rmd);padding:12px 14px;display:flex;gap:10px;align-items:flex-start">
+      <i class="ti ti-gift" style="font-size:18px;color:var(--accent-mid);flex-shrink:0;margin-top:1px"></i>
+      <div style="font-size:12px;color:#0A6040;line-height:1.6"><strong>$12 welcome cashback</strong> will be credited to your wallet after your account is activated by our verified agent.</div>
+    </div>
+  </div>
+  <div class="form-foot">
+    <div style="font-size:11px;color:var(--hi);text-align:center;line-height:1.6;margin-bottom:12px">By registering you agree to our <span style="color:var(--accent)">Terms of Service</span> and <span style="color:var(--accent)">Privacy Policy</span></div>
+    <button class="btn-primary" onclick="go('s-telegram')"><i class="ti ti-arrow-right" style="font-size:17px"></i> Continue to verification</button>
+    <div class="forgot-link" style="margin-top:8px">Already have an account? <span onclick="go('s-signin')">Sign in</span></div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN: TELEGRAM VERIFY
+     ====================================================== -->
+<div id="s-telegram" class="screen">
+  <div class="sbar"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px"></i><i class="ti ti-battery-3" style="font-size:14px"></i></div></div>
+  <div class="progress-bar"><div class="pb-seg done"></div><div class="pb-seg done"></div><div class="pb-seg active"></div><div class="pb-seg"></div></div>
+  <div class="back-circle" style="margin:12px 20px 0" onclick="go('s-register')"><i class="ti ti-arrow-left" style="font-size:18px;color:var(--mu)"></i></div>
+  <div class="tg-body">
+    <div class="tg-icon-wrap"><i class="ti ti-brand-telegram" style="font-size:36px;color:#229ED9"></i></div>
+    <div class="tg-title">Verify on Telegram</div>
+    <div class="tg-sub">To protect you from impersonators, your registration must be confirmed by our official verified agent. This is the only way to activate your account.</div>
+    <div class="warn-box">
+      <i class="ti ti-alert-triangle" style="font-size:20px;color:#9A6600;flex-shrink:0;margin-top:1px"></i>
+      <div class="warn-text"><strong>Anti-fraud protection:</strong> We never ask for your password, bank details, or any payment to register. Only accept help from the verified account below.</div>
+    </div>
+    <div class="tg-steps">
+      <div class="tg-step">
+        <div class="ts-num">1</div>
+        <div>
+          <div class="ts-title">Tap "Message verified agent" below</div>
+          <div class="ts-sub">Opens a direct chat with our official Telegram account</div>
+        </div>
+      </div>
+      <div class="tg-step">
+        <div class="ts-num">2</div>
+        <div>
+          <div class="ts-title">Send your full name, username &amp; phone number</div>
+          <div class="ts-sub">Exactly as entered in your registration form</div>
+        </div>
+      </div>
+      <div class="tg-step">
+        <div class="ts-num">3</div>
+        <div>
+          <div class="ts-title">Agent verifies and activates your account</div>
+          <div class="ts-sub">Usually within minutes during business hours — your $12 cashback unlocks too</div>
+        </div>
+      </div>
+    </div>
+    <a href="https://t.me/+2349063285240" target="_blank" style="width:100%;text-decoration:none">
+      <button class="btn-tg" style="width:100%">
+        <i class="ti ti-brand-telegram" style="font-size:20px"></i> Message verified agent
+      </button>
+    </a>
+    <button class="btn-outline-dark" onclick="go('s-dash-locked')">I've sent my details — view dashboard</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN: DASHBOARD — LOCKED (pending activation)
+     ====================================================== -->
+<div id="s-dash-locked" class="screen">
+  <div class="sbar light" style="background:var(--brand)"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px;color:rgba(255,255,255,0.7)"></i><i class="ti ti-battery-3" style="font-size:14px;color:rgba(255,255,255,0.7)"></i></div></div>
+  <div class="dash-top">
+    <div class="dt-row">
+      <div class="dt-logo"><i class="ti ti-bolt" style="font-size:18px;color:var(--accent)"></i> TelEarn</div>
+      <div class="pend-badge"><i class="ti ti-clock" style="font-size:11px"></i> Pending activation</div>
+    </div>
+    <div class="balance-card">
+      <div class="bc-label">Wallet balance</div>
+      <div class="bc-amount">$0.00</div>
+      <div class="bc-cashback"><i class="ti ti-gift" style="font-size:13px"></i> $12.00 cashback waiting — activate now</div>
+      <div class="bc-note">Activate your account to unlock earnings &amp; cashback</div>
+    </div>
+  </div>
+  <div class="lock-card">
+    <div class="lc-icon"><i class="ti ti-lock" style="font-size:26px;color:var(--mu)"></i></div>
+    <div class="lc-title">Dashboard locked</div>
+    <div class="lc-sub">Your account is registered but not yet activated. Message our verified Telegram agent to unlock full access and receive your $12 cashback instantly.</div>
+    <a href="https://t.me/+2349063285240" target="_blank" style="text-decoration:none;display:block">
+      <button class="btn-tg" style="width:100%;margin-bottom:10px">
+        <i class="ti ti-brand-telegram" style="font-size:18px"></i> Activate via Telegram
+      </button>
+    </a>
+    <button class="btn-outline-dark" style="width:100%;font-size:13px" onclick="go('s-dash-active')">Preview dashboard (demo)</button>
+  </div>
+  <div class="preview-label"><i class="ti ti-eye-off" style="font-size:14px"></i> Locked — unlocks after activation</div>
+  <div class="preview-blur">
+    <div class="pb-card"><div class="pb-bar"></div><div class="pb-bar" style="width:60%"></div><div class="pb-row"><div class="pb-cell"></div><div class="pb-cell"></div></div></div>
+    <div class="pb-card"><div class="pb-bar" style="width:80%"></div><div class="pb-row"><div class="pb-cell"></div><div class="pb-cell"></div></div></div>
+  </div>
+  <div class="bot-nav">
+    <div class="bn-item active" onclick="tgActivate()"><i class="ti ti-home"></i><span>Home</span></div>
+    <div class="bn-item" onclick="tgActivate()"><i class="ti ti-chart-bar"></i><span>Analytics</span></div>
+    <div class="bn-item" onclick="tgActivate()"><i class="ti ti-sim-card"></i><span>My SIM</span></div>
+    <div class="bn-item" onclick="tgActivate()"><i class="ti ti-wallet"></i><span>Wallet</span></div>
+    <div class="bn-item" onclick="tgActivate()"><i class="ti ti-user"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN: DASHBOARD — ACTIVE HOME
+     ====================================================== -->
+<div id="s-dash-active" class="screen">
+  <div class="sbar light" style="background:var(--brand)"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px;color:rgba(255,255,255,0.7)"></i><i class="ti ti-battery-3" style="font-size:14px;color:rgba(255,255,255,0.7)"></i></div></div>
+  <div class="active-dash">
+    <div class="adash-top">
+      <div class="at-row">
+        <div><div class="at-greeting">Good morning 👋</div><div class="at-name">Joshua Adebayo</div></div>
+        <div class="at-notif"><i class="ti ti-bell" style="font-size:20px;color:#fff"></i><div class="at-dot"></div></div>
+      </div>
+      <div class="bal-card">
+        <div class="bal-top">
+          <div><div class="bal-label">Total earnings</div><div class="bal-val" id="live-bal">$126.00</div></div>
+          <div class="bal-live"><div class="live-dot"></div> Live</div>
+        </div>
+        <div class="bal-bottom">
+          <div class="bb-item"><div class="bb-label">Your minutes</div><div class="bb-val">13.0K mins</div></div>
+          <div class="bb-item"><div class="bb-label">Revenue share</div><div class="bb-val green">+12.4%</div></div>
+          <div class="bb-item"><div class="bb-label">Cashback</div><div class="bb-val green">$12.00</div></div>
+          <div class="bb-item"><div class="bb-label">SIM status</div><div class="bb-val green">Active</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dash-content">
+      <div style="margin-bottom:18px">
+        <div class="section-head"><span class="sh-title">Quick actions</span></div>
+        <div class="quick-actions">
+          <div class="qa-card" onclick="go('s-wallet')">
+            <div class="qa-icon" style="background:var(--accent-dim)"><i class="ti ti-wallet" style="font-size:20px;color:var(--accent-mid)"></i></div>
+            <div class="qa-title">Withdraw</div>
+            <div class="qa-sub">Cash out earnings</div>
+          </div>
+          <div class="qa-card" onclick="go('s-sim')">
+            <div class="qa-icon" style="background:var(--amber-dim)"><i class="ti ti-sim-card" style="font-size:20px;color:#9A6600"></i></div>
+            <div class="qa-title">My SIM</div>
+            <div class="qa-sub">View SIM details</div>
+          </div>
+          <div class="qa-card" onclick="go('s-analytics')">
+            <div class="qa-icon" style="background:var(--tg-dim)"><i class="ti ti-chart-line" style="font-size:20px;color:var(--tg)"></i></div>
+            <div class="qa-title">Analytics</div>
+            <div class="qa-sub">Track performance</div>
+          </div>
+          <div class="qa-card" onclick="openWithdrawModal()">
+            <div class="qa-icon" style="background:var(--danger-dim)"><i class="ti ti-cash" style="font-size:20px;color:var(--danger)"></i></div>
+            <div class="qa-title">Cash out</div>
+            <div class="qa-sub">Bank / crypto</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head"><span class="sh-title">Traffic breakdown</span><span class="sh-link">See all</span></div>
+
+      <div class="traffic-card">
+        <div class="tc-head">
+          <div class="tc-left">
+            <div class="tc-icon" style="background:var(--brand)"><i class="ti ti-bolt" style="font-size:18px;color:var(--accent)"></i></div>
+            <div><div class="tc-name">On Net</div><div class="tc-sub">Corporate &amp; SME outbound calls</div></div>
+          </div>
+          <div class="tc-badges"><div class="badge badge-top"><i class="ti ti-star" style="font-size:10px"></i> Top Today</div><div class="badge badge-high">High</div></div>
+        </div>
+        <div class="tc-grid">
+          <div class="tc-cell"><div class="tcc-label">Call direction</div><div class="tcc-val">12.5K mins</div><div class="tcc-sub">today</div></div>
+          <div class="tc-cell"><div class="tcc-label">Call revenue</div><div class="tcc-val">$30.0K</div><div class="tcc-sub">today</div></div>
+          <div class="tc-cell"><div class="tcc-label">Your minutes</div><div class="tcc-val">6.5K mins</div><div class="tcc-sub">3.8% share</div></div>
+          <div class="tc-cell"><div class="tcc-label" style="font-weight:700;color:var(--tx)">Your earnings</div><div class="tcc-val tcc-earn">$63.0K</div><div class="tcc-change"><i class="ti ti-trending-up" style="font-size:11px"></i> +12.4%</div></div>
+        </div>
+      </div>
+
+      <div class="traffic-card">
+        <div class="tc-head">
+          <div class="tc-left">
+            <div class="tc-icon" style="background:#1A3A5C"><i class="ti ti-bolt" style="font-size:18px;color:#60AAFF"></i></div>
+            <div><div class="tc-name">Off Net</div><div class="tc-sub">High value subscriber traffic</div></div>
+          </div>
+          <div class="badge badge-med">Medium</div>
+        </div>
+        <div class="tc-grid">
+          <div class="tc-cell"><div class="tcc-label">Call direction</div><div class="tcc-val">12.5K mins</div><div class="tcc-sub">today</div></div>
+          <div class="tc-cell"><div class="tcc-label">Call revenue</div><div class="tcc-val">$30.0K</div><div class="tcc-sub">today</div></div>
+          <div class="tc-cell"><div class="tcc-label">Your minutes</div><div class="tcc-val">6.5K mins</div><div class="tcc-sub">3.8% share</div></div>
+          <div class="tc-cell"><div class="tcc-label" style="font-weight:700;color:var(--accent-mid)">Your earnings</div><div class="tcc-val tcc-earn">$63.0K</div><div class="tcc-change"><i class="ti ti-trending-up" style="font-size:11px"></i> +12.4%</div></div>
+        </div>
+      </div>
+
+      <div class="section-head"><span class="sh-title">Live call feed</span><span style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--accent);font-weight:600"><div class="live-dot" style="background:var(--accent)"></div> Live</span></div>
+      <div class="feed-card" id="home-feed">
+        <div class="feed-item"><div class="fi-left"><div class="fi-icon fi-call"><i class="ti ti-phone" style="font-size:15px;color:var(--accent-mid)"></i></div><div><div class="fi-id">CALL-ID #8821</div><div class="fi-meta">2s ago · On Net</div></div></div><div><div class="fi-earn">+$0.048</div><div class="fi-dur">12 mins</div></div></div>
+        <div class="feed-item"><div class="fi-left"><div class="fi-icon fi-call"><i class="ti ti-phone" style="font-size:15px;color:var(--accent-mid)"></i></div><div><div class="fi-id">CALL-ID #8820</div><div class="fi-meta">18s ago · Off Net</div></div></div><div><div class="fi-earn">+$0.032</div><div class="fi-dur">8 mins</div></div></div>
+        <div class="feed-item"><div class="fi-left"><div class="fi-icon fi-data"><i class="ti ti-wifi" style="font-size:15px;color:#9A6600"></i></div><div><div class="fi-id">DATA-ID #4401</div><div class="fi-meta">45s ago · Data</div></div></div><div><div class="fi-earn">+$0.011</div><div class="fi-dur">2.3 MB</div></div></div>
+        <div class="feed-item"><div class="fi-left"><div class="fi-icon fi-sms"><i class="ti ti-message" style="font-size:15px;color:var(--tg)"></i></div><div><div class="fi-id">SMS-ID #6614</div><div class="fi-meta">1m ago · On Net</div></div></div><div><div class="fi-earn">+$0.002</div><div class="fi-dur">1 msg</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bot-nav">
+    <div class="bn-item active" onclick="setNav(0,'s-dash-active')"><i class="ti ti-home"></i><span>Home</span></div>
+    <div class="bn-item" onclick="go('s-analytics')"><i class="ti ti-chart-bar"></i><span>Analytics</span></div>
+    <div class="bn-item" onclick="go('s-sim')"><i class="ti ti-sim-card"></i><span>My SIM</span></div>
+    <div class="bn-item" onclick="go('s-wallet')"><i class="ti ti-wallet"></i><span>Wallet</span></div>
+    <div class="bn-item" onclick="go('s-profile')"><i class="ti ti-user"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN: ANALYTICS
+     ====================================================== -->
+<div id="s-analytics" class="screen">
+  <div class="sbar light" style="background:var(--brand)"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px;color:rgba(255,255,255,0.7)"></i><i class="ti ti-battery-3" style="font-size:14px;color:rgba(255,255,255,0.7)"></i></div></div>
+  <div class="adash-top">
+    <div class="at-row">
+      <div><div class="at-greeting">Performance</div><div class="at-name">Analytics</div></div>
+      <div class="period-tabs">
+        <button class="pt-tab active">7D</button>
+        <button class="pt-tab">1M</button>
+        <button class="pt-tab">1Y</button>
+      </div>
+    </div>
+  </div>
+  <div class="analytics-content">
+    <div class="stat-grid">
+      <div class="sg-card"><div class="sg-label">Total earnings</div><div class="sg-val">$126.0K</div><div class="sg-change"><i class="ti ti-trending-up" style="font-size:12px"></i>+12.4%</div></div>
+      <div class="sg-card"><div class="sg-label">Total minutes</div><div class="sg-val">13.0K</div><div class="sg-change"><i class="ti ti-trending-up" style="font-size:12px"></i>+8.2%</div></div>
+      <div class="sg-card"><div class="sg-label">On Net earnings</div><div class="sg-val">$63.0K</div><div class="sg-change"><i class="ti ti-trending-up" style="font-size:12px"></i>+15.1%</div></div>
+      <div class="sg-card"><div class="sg-label">Off Net earnings</div><div class="sg-val">$63.0K</div><div class="sg-change"><i class="ti ti-trending-up" style="font-size:12px"></i>+9.7%</div></div>
+    </div>
+    <div class="chart-wrap">
+      <div class="cw-head">
+        <div class="cw-title">7-day earnings</div>
+        <div class="cw-legend">
+          <div class="cl-item"><div class="cl-dot" style="background:var(--brand)"></div>On Net</div>
+          <div class="cl-item"><div class="cl-dot" style="background:#185FA5"></div>Off Net</div>
+        </div>
+      </div>
+      <div style="position:relative;width:100%;height:180px"><canvas id="earningsChart" role="img" aria-label="7-day earnings bar chart">7-day earnings chart.</canvas></div>
+    </div>
+    <div class="chart-wrap">
+      <div class="cw-head"><div class="cw-title">Minutes used (daily)</div></div>
+      <div style="position:relative;width:100%;height:150px"><canvas id="minsChart" role="img" aria-label="Daily minutes chart">Daily minutes chart.</canvas></div>
+    </div>
+    <div class="section-head" style="margin-top:4px"><span class="sh-title">Top earning hours</span></div>
+    <div class="feed-card" style="margin-bottom:16px">
+      <div class="feed-item"><div class="fi-left"><div class="fi-icon" style="background:var(--accent-dim)"><i class="ti ti-clock" style="font-size:15px;color:var(--accent-mid)"></i></div><div><div class="fi-id">9:00 AM – 11:00 AM</div><div class="fi-meta">Peak On Net activity</div></div></div><div><div class="fi-earn">$18.4K</div><div class="fi-dur">highest</div></div></div>
+      <div class="feed-item"><div class="fi-left"><div class="fi-icon" style="background:var(--amber-dim)"><i class="ti ti-clock" style="font-size:15px;color:#9A6600"></i></div><div><div class="fi-id">2:00 PM – 4:00 PM</div><div class="fi-meta">Corporate outbound surge</div></div></div><div><div class="fi-earn">$14.1K</div><div class="fi-dur">second</div></div></div>
+      <div class="feed-item"><div class="fi-left"><div class="fi-icon" style="background:var(--tg-dim)"><i class="ti ti-clock" style="font-size:15px;color:var(--tg)"></i></div><div><div class="fi-id">6:00 PM – 8:00 PM</div><div class="fi-meta">Evening Off Net traffic</div></div></div><div><div class="fi-earn">$11.8K</div><div class="fi-dur">third</div></div></div>
+    </div>
+  </div>
+  <div class="bot-nav">
+    <div class="bn-item" onclick="go('s-dash-active')"><i class="ti ti-home"></i><span>Home</span></div>
+    <div class="bn-item active"><i class="ti ti-chart-bar"></i><span>Analytics</span></div>
+    <div class="bn-item" onclick="go('s-sim')"><i class="ti ti-sim-card"></i><span>My SIM</span></div>
+    <div class="bn-item" onclick="go('s-wallet')"><i class="ti ti-wallet"></i><span>Wallet</span></div>
+    <div class="bn-item" onclick="go('s-profile')"><i class="ti ti-user"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN: MY SIM
+     ====================================================== -->
+<div id="s-sim" class="screen">
+  <div class="sbar light" style="background:var(--brand)"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px;color:rgba(255,255,255,0.7)"></i><i class="ti ti-battery-3" style="font-size:14px;color:rgba(255,255,255,0.7)"></i></div></div>
+  <div class="sim-hero">
+    <div class="at-row"><div class="at-name">My SIM Card</div><div class="kyc-badge"><i class="ti ti-shield-check" style="font-size:13px"></i> KYC Verified</div></div>
+    <div class="sim-card">
+      <div class="sc-chip"></div>
+      <div class="sc-number">**** **** **** 4521</div>
+      <div class="sc-row">
+        <div><div class="sc-label">Account holder</div><div class="sc-val">Joshua Adebayo</div></div>
+        <div><div class="sc-label">Network</div><div class="sc-network">TelEarn MVNO</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sim-stats">
+    <div class="ss-card"><div class="ss-label">SIM status</div><div class="ss-val green">Active</div><div class="ss-sub">KYC verified</div></div>
+    <div class="ss-card"><div class="ss-label">Total minutes</div><div class="ss-val">13.0K</div><div class="ss-sub">this month</div></div>
+    <div class="ss-card"><div class="ss-label">Revenue share</div><div class="ss-val green">3.8%</div><div class="ss-sub">of ARPU</div></div>
+    <div class="ss-card"><div class="ss-label">Payout rate</div><div class="ss-val">$0.004</div><div class="ss-sub">per minute</div></div>
+    <div class="ss-card"><div class="ss-label">On Net calls</div><div class="ss-val">6.5K</div><div class="ss-sub">mins today</div></div>
+    <div class="ss-card"><div class="ss-label">Off Net calls</div><div class="ss-val">6.5K</div><div class="ss-sub">mins today</div></div>
+  </div>
+  <div style="padding:0 16px 16px">
+    <div class="section-head"><span class="sh-title">How your SIM earns</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px 16px">
+        <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:4px"><i class="ti ti-phone" style="font-size:14px;color:var(--accent-mid);margin-right:6px"></i>Voice calls</div>
+        <div style="font-size:12px;color:var(--mu);line-height:1.6">Every minute of voice call on your SIM generates a fraction of telecom revenue routed downstream to your wallet.</div>
+      </div>
+      <div style="background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px 16px">
+        <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:4px"><i class="ti ti-wifi" style="font-size:14px;color:#9A6600;margin-right:6px"></i>Data usage</div>
+        <div style="font-size:12px;color:var(--mu);line-height:1.6">Data sessions on your SIM are tracked and a percentage of the data revenue is credited to you per MB used.</div>
+      </div>
+      <div style="background:var(--sur);border:0.5px solid var(--bdr);border-radius:var(--rlg);padding:14px 16px">
+        <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:4px"><i class="ti ti-message" style="font-size:14px;color:var(--tg);margin-right:6px"></i>SMS messages</div>
+        <div style="font-size:12px;color:var(--mu);line-height:1.6">Each SMS sent or received adds micro-earnings to your balance, tracked in real time on your live feed.</div>
+      </div>
+    </div>
+  </div>
+  <div class="bot-nav">
+    <div class="bn-item" onclick="go('s-dash-active')"><i class="ti ti-home"></i><span>Home</span></div>
+    <div class="bn-item" onclick="go('s-analytics')"><i class="ti ti-chart-bar"></i><span>Analytics</span></div>
+    <div class="bn-item active"><i class="ti ti-sim-card"></i><span>My SIM</span></div>
+    <div class="bn-item" onclick="go('s-wallet')"><i class="ti ti-wallet"></i><span>Wallet</span></div>
+    <div class="bn-item" onclick="go('s-profile')"><i class="ti ti-user"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN: WALLET
+     ====================================================== -->
+<div id="s-wallet" class="screen">
+  <div class="sbar light" style="background:var(--brand)"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px;color:rgba(255,255,255,0.7)"></i><i class="ti ti-battery-3" style="font-size:14px;color:rgba(255,255,255,0.7)"></i></div></div>
+  <div class="wallet-hero">
+    <div class="wh-row"><div class="wh-title-txt">My Wallet</div><div class="at-notif"><i class="ti ti-bell" style="font-size:20px;color:#fff"></i><div class="at-dot"></div></div></div>
+    <div class="wallet-balance">
+      <div class="wb-label">Available balance</div>
+      <div class="wb-amount">$126.00</div>
+      <div class="wb-cashback"><i class="ti ti-gift" style="font-size:14px"></i> $12.00 cashback included</div>
+    </div>
+  </div>
+  <div class="wallet-actions">
+    <div class="wa-btn" onclick="openWithdrawModal()">
+      <div class="wa-icon" style="background:var(--accent-dim)"><i class="ti ti-arrow-up" style="font-size:20px;color:var(--accent-mid)"></i></div>
+      <div class="wa-label">Withdraw</div>
+    </div>
+    <div class="wa-btn">
+      <div class="wa-icon" style="background:var(--tg-dim)"><i class="ti ti-arrows-exchange" style="font-size:20px;color:var(--tg)"></i></div>
+      <div class="wa-label">Convert</div>
+    </div>
+    <div class="wa-btn">
+      <div class="wa-icon" style="background:var(--amber-dim)"><i class="ti ti-history" style="font-size:20px;color:#9A6600"></i></div>
+      <div class="wa-label">History</div>
+    </div>
+  </div>
+  <div class="withdraw-card">
+    <div class="wc-title">Withdraw your earnings</div>
+    <div class="wc-sub">Choose how you want to receive your money. Minimum withdrawal: $5.00</div>
+    <div class="wc-methods">
+      <div class="wm-item" onclick="openWithdrawModal()">
+        <div class="wm-icon" style="background:var(--accent-dim)"><i class="ti ti-building-bank" style="font-size:18px;color:var(--accent-mid)"></i></div>
+        <div><div class="wm-name">Bank transfer</div><div class="wm-note">NGN · GTBank, Access, Zenith &amp; more · 1–2 hrs</div></div>
+        <i class="ti ti-chevron-right wm-arrow" style="font-size:18px"></i>
+      </div>
+      <div class="wm-item" onclick="openWithdrawModal()">
+        <div class="wm-icon" style="background:var(--tg-dim)"><i class="ti ti-currency-bitcoin" style="font-size:18px;color:var(--tg)"></i></div>
+        <div><div class="wm-name">Crypto wallet</div><div class="wm-note">USDT · BTC · ETH · instant</div></div>
+        <i class="ti ti-chevron-right wm-arrow" style="font-size:18px"></i>
+      </div>
+      <div class="wm-item" onclick="openWithdrawModal()">
+        <div class="wm-icon" style="background:var(--amber-dim)"><i class="ti ti-credit-card" style="font-size:18px;color:#9A6600"></i></div>
+        <div><div class="wm-name">Debit card</div><div class="wm-note">USD · GBP · EUR · Visa / Mastercard · 24 hrs</div></div>
+        <i class="ti ti-chevron-right wm-arrow" style="font-size:18px"></i>
+      </div>
+    </div>
+    <div class="cashback-info">
+      <i class="ti ti-gift" style="font-size:18px;color:var(--accent-mid);flex-shrink:0;margin-top:1px"></i>
+      <div class="ci-text"><strong>$12.00 welcome cashback</strong> is already included in your balance. You can withdraw it alongside your earnings once your account is fully activated.</div>
+    </div>
+  </div>
+  <div style="padding:0 16px 8px"><div class="section-head"><span class="sh-title">Recent transactions</span></div></div>
+  <div class="tx-list">
+    <div class="tx-item"><div class="txi-left"><div class="txi-icon" style="background:var(--accent-dim)"><i class="ti ti-gift" style="font-size:16px;color:var(--accent-mid)"></i></div><div><div class="txi-title">Welcome cashback</div><div class="txi-date">Today · Credited</div></div></div><div class="txi-amount green">+$12.00</div></div>
+    <div class="tx-item"><div class="txi-left"><div class="txi-icon" style="background:var(--accent-dim)"><i class="ti ti-phone" style="font-size:16px;color:var(--accent-mid)"></i></div><div><div class="txi-title">On Net earnings</div><div class="txi-date">Today · Streaming</div></div></div><div class="txi-amount green">+$63.00</div></div>
+    <div class="tx-item"><div class="txi-left"><div class="txi-icon" style="background:var(--tg-dim)"><i class="ti ti-phone" style="font-size:16px;color:var(--tg)"></i></div><div><div class="txi-title">Off Net earnings</div><div class="txi-date">Today · Streaming</div></div></div><div class="txi-amount green">+$63.00</div></div>
+    <div class="tx-item"><div class="txi-left"><div class="txi-icon" style="background:var(--amber-dim)"><i class="ti ti-clock" style="font-size:16px;color:#9A6600"></i></div><div><div class="txi-title">Withdrawal pending</div><div class="txi-date">Awaiting processing</div></div></div><div class="txi-amount pend">$0.00</div></div>
+  </div>
+  <div class="bot-nav">
+    <div class="bn-item" onclick="go('s-dash-active')"><i class="ti ti-home"></i><span>Home</span></div>
+    <div class="bn-item" onclick="go('s-analytics')"><i class="ti ti-chart-bar"></i><span>Analytics</span></div>
+    <div class="bn-item" onclick="go('s-sim')"><i class="ti ti-sim-card"></i><span>My SIM</span></div>
+    <div class="bn-item active"><i class="ti ti-wallet"></i><span>Wallet</span></div>
+    <div class="bn-item" onclick="go('s-profile')"><i class="ti ti-user"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- ======================================================
+     SCREEN: PROFILE
+     ====================================================== -->
+<div id="s-profile" class="screen">
+  <div class="sbar light" style="background:var(--brand)"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:14px;color:rgba(255,255,255,0.7)"></i><i class="ti ti-battery-3" style="font-size:14px;color:rgba(255,255,255,0.7)"></i></div></div>
+  <div class="profile-hero">
+    <div class="prof-avatar">JA</div>
+    <div class="prof-name">Joshua Adebayo</div>
+    <div class="prof-username">@joshuaade · +234 800 000 0000</div>
+    <div class="prof-status"><i class="ti ti-shield-check" style="font-size:13px"></i> Account activated · KYC verified</div>
+  </div>
+  <div class="menu-list">
+    <div class="menu-item">
+      <div class="mi-icon" style="background:var(--accent-dim)"><i class="ti ti-user" style="font-size:18px;color:var(--accent-mid)"></i></div>
+      <div><div class="mi-title">Personal information</div><div class="mi-sub">Name, email, phone number</div></div>
+      <i class="ti ti-chevron-right mi-arrow" style="font-size:18px"></i>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:var(--tg-dim)"><i class="ti ti-sim-card" style="font-size:18px;color:var(--tg)"></i></div>
+      <div><div class="mi-title">SIM &amp; KYC details</div><div class="mi-sub">View your verified SIM info</div></div>
+      <i class="ti ti-chevron-right mi-arrow" style="font-size:18px"></i>
+    </div>
+    <div class="menu-item" onclick="openWithdrawModal()">
+      <div class="mi-icon" style="background:var(--accent-dim)"><i class="ti ti-building-bank" style="font-size:18px;color:var(--accent-mid)"></i></div>
+      <div><div class="mi-title">Bank accounts</div><div class="mi-sub">Add or manage withdrawal accounts</div></div>
+      <i class="ti ti-chevron-right mi-arrow" style="font-size:18px"></i>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:var(--amber-dim)"><i class="ti ti-bell" style="font-size:18px;color:#9A6600"></i></div>
+      <div><div class="mi-title">Notifications</div><div class="mi-sub">Earnings alerts, payouts, updates</div></div>
+      <i class="ti ti-chevron-right mi-arrow" style="font-size:18px"></i>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:var(--brand);opacity:0.9"><i class="ti ti-shield-lock" style="font-size:18px;color:var(--accent)"></i></div>
+      <div><div class="mi-title">Security &amp; password</div><div class="mi-sub">2FA, change password</div></div>
+      <i class="ti ti-chevron-right mi-arrow" style="font-size:18px"></i>
+    </div>
+    <div class="menu-item">
+      <div class="mi-icon" style="background:var(--tg-dim)"><i class="ti ti-brand-telegram" style="font-size:18px;color:var(--tg)"></i></div>
+      <div><div class="mi-title">Contact support</div><div class="mi-sub">Message our verified agent</div></div>
+      <i class="ti ti-chevron-right mi-arrow" style="font-size:18px"></i>
+    </div>
+    <div class="menu-item" style="border-color:var(--danger-dim)">
+      <div class="mi-icon" style="background:var(--danger-dim)"><i class="ti ti-logout" style="font-size:18px;color:var(--danger)"></i></div>
+      <div><div class="mi-title" style="color:var(--danger)">Sign out</div><div class="mi-sub">Log out of your account</div></div>
+      <i class="ti ti-chevron-right mi-arrow" style="font-size:18px"></i>
+    </div>
+  </div>
+  <div class="bot-nav">
+    <div class="bn-item" onclick="go('s-dash-active')"><i class="ti ti-home"></i><span>Home</span></div>
+    <div class="bn-item" onclick="go('s-analytics')"><i class="ti ti-chart-bar"></i><span>Analytics</span></div>
+    <div class="bn-item" onclick="go('s-sim')"><i class="ti ti-sim-card"></i><span>My SIM</span></div>
+    <div class="bn-item" onclick="go('s-wallet')"><i class="ti ti-wallet"></i><span>Wallet</span></div>
+    <div class="bn-item active"><i class="ti ti-user"></i><span>Profile</span></div>
+  </div>
+</div>
+
+<!-- ======================================================
+     WITHDRAW MODAL
+     ====================================================== -->
+<div class="modal-overlay" id="withdraw-modal" onclick="closeModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Withdraw earnings</div>
+    <div class="modal-sub">Your balance is <strong>$126.00</strong> (includes $12 cashback). Minimum withdrawal: $5.00</div>
+    <div class="amount-display">
+      <div class="ad-label">Amount to withdraw</div>
+      <div class="ad-amount" id="wd-display">$0.00</div>
+      <div class="ad-note">Available: $126.00 · Min: $5.00</div>
+    </div>
+    <div class="input-wrap">
+      <i class="ti ti-currency-dollar" style="font-size:18px;color:var(--mu)"></i>
+      <input type="number" placeholder="Enter amount" id="wd-amount" oninput="updateWdDisplay(this.value)" min="5" max="126"/>
+    </div>
+    <div class="select-wrap">
+      <i class="ti ti-building-bank" style="font-size:18px;color:var(--mu)"></i>
+      <select id="wd-method">
+        <option value="">Select withdrawal method</option>
+        <option value="bank">Bank transfer (NGN) — 1–2 hrs</option>
+        <option value="usdt">Crypto USDT — Instant</option>
+        <option value="btc">Crypto BTC — Instant</option>
+        <option value="card">Debit card (USD/GBP/EUR) — 24 hrs</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:16px">
+      <label style="font-size:12px;font-weight:600;color:var(--mu);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:0.5px">Account / wallet address</label>
+      <input type="text" placeholder="Bank account no. or crypto address" style="background:var(--sur2);border:0.5px solid var(--bdr2);border-radius:var(--rmd);padding:13px 14px;font-size:14px;color:var(--tx);outline:none;width:100%"/>
+    </div>
+    <button class="btn-primary" style="margin-bottom:10px" onclick="confirmWithdraw()">
+      <i class="ti ti-arrow-up" style="font-size:17px"></i> Request withdrawal
+    </button>
+    <button class="btn-outline-dark" onclick="closeModalDirect()">Cancel</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     SUCCESS MODAL
+     ====================================================== -->
+<div class="modal-overlay" id="success-modal" onclick="closeModal(event)">
+  <div class="modal-sheet" style="text-align:center;padding-bottom:40px">
+    <div class="modal-handle"></div>
+    <div style="width:72px;height:72px;background:var(--accent-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px">
+      <i class="ti ti-check" style="font-size:32px;color:var(--accent-mid)"></i>
+    </div>
+    <div class="modal-title" style="text-align:center">Withdrawal requested!</div>
+    <div style="font-size:13px;color:var(--mu);text-align:center;line-height:1.7;margin:8px 0 24px">Your withdrawal request has been submitted. You'll receive a confirmation notification once it's processed.</div>
+    <button class="btn-primary" onclick="closeModalDirect();document.getElementById('success-modal').classList.remove('open')">Done</button>
+  </div>
+</div>
+
+<!-- ======================================================
+     CHART.JS
+     ====================================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-function show(s){
-  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
-  document.getElementById('s-'+s).classList.add('active');
-  document.querySelectorAll('.fn-btn').forEach(b=>{
-    b.classList.toggle('on', b.getAttribute('onclick').includes("'"+s+"'"));
+/* ---- navigation ---- */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function tgActivate(){
+  window.open('https://t.me/+2349063285240','_blank');
+}
+function togglePw(id,eyeId){
+  const i=document.getElementById(id);
+  const e=document.getElementById(eyeId);
+  if(i.type==='password'){i.type='text';e.className='ti ti-eye-off';}
+  else{i.type='password';e.className='ti ti-eye';}
+}
+
+/* ---- modals ---- */
+function openWithdrawModal(){
+  document.getElementById('withdraw-modal').classList.add('open');
+}
+function closeModalDirect(){
+  document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'));
+}
+function closeModal(e){
+  if(e.target.classList.contains('modal-overlay')) closeModalDirect();
+}
+function updateWdDisplay(v){
+  document.getElementById('wd-display').textContent = v ? '$'+parseFloat(v).toFixed(2) : '$0.00';
+}
+function confirmWithdraw(){
+  const amt=parseFloat(document.getElementById('wd-amount').value||0);
+  const meth=document.getElementById('wd-method').value;
+  if(amt<5){alert('Minimum withdrawal is $5.00');return;}
+  if(!meth){alert('Please select a withdrawal method');return;}
+  closeModalDirect();
+  document.getElementById('success-modal').classList.add('open');
+}
+
+/* ---- live feed ---- */
+const feedTypes=[
+  {icon:'ti-phone',cls:'fi-call',clr:'var(--accent-mid)',net:'On Net',earn:0.048,dur:'12 mins',pfx:'CALL'},
+  {icon:'ti-phone',cls:'fi-call',clr:'var(--accent-mid)',net:'Off Net',earn:0.032,dur:'8 mins',pfx:'CALL'},
+  {icon:'ti-wifi',cls:'fi-data',clr:'#9A6600',net:'Data',earn:0.011,dur:'1.8 MB',pfx:'DATA'},
+  {icon:'ti-message',cls:'fi-sms',clr:'var(--tg)',net:'On Net',earn:0.002,dur:'1 msg',pfx:'SMS'}
+];
+let ctr=8823;
+setInterval(()=>{
+  const t=feedTypes[Math.floor(Math.random()*feedTypes.length)];
+  const feed=document.getElementById('home-feed');
+  if(!feed)return;
+  const items=feed.querySelectorAll('.feed-item');
+  if(items.length>=5) items[items.length-1].remove();
+  const el=document.createElement('div');
+  el.className='feed-item';
+  el.style.cssText='opacity:0;transition:opacity .4s';
+  el.innerHTML=`<div class="fi-left"><div class="fi-icon ${t.cls}"><i class="ti ${t.icon}" style="font-size:15px;color:${t.clr}"></i></div><div><div class="fi-id">${t.pfx}-ID #${ctr++}</div><div class="fi-meta">just now · ${t.net}</div></div></div><div><div class="fi-earn">+$${t.earn.toFixed(3)}</div><div class="fi-dur">${t.dur}</div></div>`;
+  feed.insertBefore(el,feed.firstChild);
+  requestAnimationFrame(()=>{el.style.opacity='1';});
+  /* increment live balance */
+  const b=document.getElementById('live-bal');
+  if(b){const cur=parseFloat(b.textContent.replace(/[^0-9.]/g,''));b.textContent='$'+(cur+t.earn).toFixed(2);}
+},3500);
+
+/* ---- charts ---- */
+window.addEventListener('load',()=>{
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const ctx1=document.getElementById('earningsChart');
+  if(ctx1){
+    new Chart(ctx1,{type:'bar',data:{labels:days,datasets:[
+      {label:'On Net',data:[42,55,48,63,71,58,63],backgroundColor:'#0D3D2B',borderRadius:5,borderSkipped:false},
+      {label:'Off Net',data:[38,44,40,55,60,50,63],backgroundColor:'#185FA5',borderRadius:5,borderSkipped:false}
+    ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:11},color:'#888'}},y:{grid:{color:'rgba(128,128,128,0.1)'},ticks:{font:{size:10},color:'#888',callback:v=>'$'+v+'K'}}}}});
+  }
+  const ctx2=document.getElementById('minsChart');
+  if(ctx2){
+    new Chart(ctx2,{type:'line',data:{labels:days,datasets:[{label:'Minutes',data:[1800,2200,1950,2500,2800,2300,2600],borderColor:'#00C97A',backgroundColor:'rgba(0,201,122,0.08)',tension:0.4,fill:true,pointBackgroundColor:'#00C97A',pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:11},color:'#888'}},y:{grid:{color:'rgba(128,128,128,0.1)'},ticks:{font:{size:10},color:'#888',callback:v=>v/1000+'K'}}}}});
+  }
+  /* period tabs */
+  document.querySelectorAll('.pt-tab').forEach(t=>{
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.pt-tab').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+    });
   });
-}
-function togglePw(){
-  const pw=document.getElementById('pw');
-  const ic=document.getElementById('eye-ic');
-  if(pw.type==='password'){pw.type='text';ic.className='ti ti-eye-off';}
-  else{pw.type='password';ic.className='ti ti-eye';}
-}
+});
 </script>
+</body>
+</html>
